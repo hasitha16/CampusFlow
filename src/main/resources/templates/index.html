@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CampusFlow | Smart Campus Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f4f6fb;
+            color: #25304a;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #172554;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #172554, #334b91);
+            color: white;
+            padding: 85px 20px 100px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 5vw, 56px);
+            font-weight: 800;
+            letter-spacing: -1.5px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 20px auto 0;
+            color: #dbe4ff;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 8px 15px;
+            border: 1px solid #ffffff45;
+            border-radius: 30px;
+            color: #dbe4ff;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .portal-section {
+            margin-top: -45px;
+            position: relative;
+        }
+
+        .portal-card {
+            background: white;
+            border: none;
+            border-radius: 16px;
+            padding: 32px;
+            height: 100%;
+            box-shadow: 0 8px 28px rgba(23, 37, 84, 0.09);
+            transition: transform 0.2s ease;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .portal-icon {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: #edf1ff;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .portal-card h3 {
+            font-weight: 700;
+        }
+
+        .portal-card p {
+            color: #68738b;
+            line-height: 1.7;
+            min-height: 76px;
+        }
+
+        .btn-campus {
+            background: #263d82;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-campus:hover {
+            background: #172554;
+            color: white;
+        }
+
+        .features {
+            padding: 75px 20px;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .feature-item h5 {
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        .feature-item p {
+            color: #68738b;
+            line-height: 1.6;
+        }
+
+        .feature-icon {
+            font-size: 30px;
+        }
+
+        footer {
+            background: #172554;
+            color: #cbd5e1;
+            padding: 24px;
+            text-align: center;
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 65px 20px 85px;
+            }
+
+            .portal-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark px-4 px-md-5 py-3">
+    <a class="navbar-brand brand" th:href="@{/}">
+        CampusFlow<span class="text-info">.</span>
+    </a>
+</nav>
+
+<section class="hero">
+
+    <div class="hero-label">
+        SMART CAMPUS RESOURCE MANAGEMENT
+    </div>
+
+    <h1>
+        Your Campus.<br>
+        <span class="text-info">One Smart Platform.</span>
+    </h1>
+
+    <p>
+        Discover and reserve campus resources effortlessly.
+        CampusFlow brings resource booking, reservation tracking
+        and facility management together in one place.
+    </p>
+
+</section>
+
+<section class="container portal-section">
+
+    <div class="row g-4 justify-content-center">
+
+        <!-- Student Portal -->
+        <div class="col-md-4">
+            <div class="portal-card">
+
+                <div class="portal-icon">🎓</div>
+
+                <h3>Student Portal</h3>
+
+                <p>
+                    Explore campus facilities, request bookings,
+                    check reservation status and manage your bookings
+                    from one convenient dashboard.
+                </p>
+
+                <a class="btn-campus w-100 text-center"
+                   th:href="@{/login(portal='STUDENT')}">
+                    Continue as Student →
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Faculty Portal -->
+        <div class="col-md-4">
+            <div class="portal-card">
+
+                <div class="portal-icon">👨‍🏫</div>
+
+                <h3>Faculty Portal</h3>
+
+                <p>
+                    Manage classroom and lab reservations,
+                    schedule recurring bookings and track
+                    your teaching-related resource requests.
+                </p>
+
+                <a class="btn-campus w-100 text-center"
+                   th:href="@{/login(portal='FACULTY')}">
+                    Continue as Faculty →
+                </a>
+
+                <div class="text-center mt-3">
+                    <small class="text-muted">
+                        New faculty?
+                        <a th:href="@{/register/faculty}"
+                           class="text-decoration-none fw-semibold">
+                            Register here
+                        </a>
+                    </small>
+                </div>
+
+                <div class="text-center mt-2">
+                    <span class="badge text-bg-warning">
+                        Admin verification required
+                    </span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Admin Portal -->
+        <div class="col-md-4">
+            <div class="portal-card">
+
+                <div class="portal-icon">🛡️</div>
+
+                <h3>Admin Portal</h3>
+
+                <p>
+                    Manage campus resources, verify faculty accounts,
+                    review booking requests and monitor facility
+                    availability.
+                </p>
+
+                <a class="btn-campus w-100 text-center"
+                   th:href="@{/login(portal='ADMIN')}">
+                    Continue as Admin →
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="features container">
+
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">Everything in One Place</h2>
+        <p class="text-muted">
+            Making campus resource management simpler.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="feature-item">
+                <div class="feature-icon">📅</div>
+                <h5>Easy Booking</h5>
+                <p>
+                    Submit resource booking requests
+                    with your preferred date and time.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-item">
+                <div class="feature-icon">⚡</div>
+                <h5>Live Availability</h5>
+                <p>
+                    Check resource availability and
+                    avoid scheduling conflicts.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-item">
+                <div class="feature-icon">📊</div>
+                <h5>Simple Management</h5>
+                <p>
+                    Track bookings and manage campus
+                    facilities through dedicated dashboards.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <div class="fw-bold mb-1">CampusFlow.</div>
+    <small>© 2026 CampusFlow | Smart Campus Resource Management System</small>
+</footer>
+
+</body>
+</html>

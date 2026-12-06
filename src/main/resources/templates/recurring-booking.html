@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Recurring Booking | CampusFlow</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6fb;
+        }
+        .navbar {
+            background: #172554;
+        }
+        .booking-card {
+            max-width: 750px;
+            margin: 40px auto;
+            border: none;
+            border-radius: 14px;
+        }
+        .weekday-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/faculty">CampusFlow</a>
+        <a href="/my-bookings" class="btn btn-outline-light btn-sm">
+            My Bookings
+        </a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="card booking-card shadow-sm">
+        <div class="card-body p-4 p-md-5">
+
+            <h3 class="fw-bold mb-2">Recurring Resource Booking</h3>
+            <p class="text-muted mb-4">
+                Reserve the same resource on multiple dates.
+            </p>
+
+            <div th:if="${error}" class="alert alert-danger"
+                 th:text="${error}"></div>
+
+            <form th:action="@{/faculty/book-recurring}" method="post">
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Resource</label>
+                    <select name="resourceId" class="form-select" required>
+                        <option value="">Select a resource</option>
+                        <option th:each="resource : ${resources}"
+                                th:value="${resource.id}"
+                                th:text="${resource.name + ' - ' + resource.location}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Start Date</label>
+                        <input type="date" name="startDate"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">End Date</label>
+                        <input type="date" name="endDate"
+                               class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Start Time</label>
+                        <input type="time" name="startTime"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">End Time</label>
+                        <input type="time" name="endTime"
+                               class="form-control" required>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <label class="form-label fw-semibold">Repeat Pattern</label>
+
+                <select name="recurrenceType" id="recurrenceType"
+                        class="form-select mb-3" required>
+                    <option value="DAILY">Every day</option>
+                    <option value="WEEKDAYS">Every weekday (Mon–Fri)</option>
+                    <option value="SELECTED_DAYS">Selected weekdays</option>
+                </select>
+
+                <div id="weekdaySection" class="mb-4" style="display:none;">
+                    <label class="form-label fw-semibold">
+                        Select Weekdays
+                    </label>
+
+                    <div class="weekday-options">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox"
+                                   name="selectedDays" value="MONDAY" id="mon">
+                            <label class="form-check-label" for="mon">Monday</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox"
+                                   name="selectedDays" value="TUESDAY" id="tue">
+                            <label class="form-check-label" for="tue">Tuesday</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox"
+                                   name="selectedDays" value="WEDNESDAY" id="wed">
+                            <label class="form-check-label" for="wed">Wednesday</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox"
+                                   name="selectedDays" value="THURSDAY" id="thu">
+                            <label class="form-check-label" for="thu">Thursday</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox"
+                                   name="selectedDays" value="FRIDAY" id="fri">
+                            <label class="form-check-label" for="fri">Friday</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox"
+                                   name="selectedDays" value="SATURDAY" id="sat">
+                            <label class="form-check-label" for="sat">Saturday</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox"
+                                   name="selectedDays" value="SUNDAY" id="sun">
+                            <label class="form-check-label" for="sun">Sunday</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Purpose</label>
+                    <textarea name="purpose" class="form-control"
+                              rows="3" placeholder="Why do you need this resource?"
+                              required></textarea>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary px-4">
+                        Submit Recurring Request
+                    </button>
+
+                    <a href="/faculty" class="btn btn-outline-secondary">
+                        Back
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    const recurrenceType = document.getElementById("recurrenceType");
+    const weekdaySection = document.getElementById("weekdaySection");
+
+    function updateWeekdayVisibility() {
+        weekdaySection.style.display =
+            recurrenceType.value === "SELECTED_DAYS" ? "block" : "none";
+    }
+
+    recurrenceType.addEventListener("change", updateWeekdayVisibility);
+    updateWeekdayVisibility();
+</script>
+
+</body>
+</html>
