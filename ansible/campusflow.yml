@@ -1,0 +1,28 @@
+---
+- name: CampusFlow Environment Verification
+  hosts: local
+  become: false
+
+  tasks:
+    - name: Check Java installation
+      command: java -version
+      register: java_version
+      changed_when: false
+      failed_when: false
+
+    - name: Display Java version
+      debug:
+        var: java_version.stderr
+
+    - name: Check Docker installation
+      command: docker --version
+      register: docker_version
+      changed_when: false
+
+    - name: Display Docker version
+      debug:
+        var: docker_version.stdout
+
+    - name: Display completion message
+      debug:
+        msg: "CampusFlow environment verification completed!"
