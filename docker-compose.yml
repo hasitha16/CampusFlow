@@ -1,0 +1,11 @@
+services:
+  campusflow:
+    build: .
+    image: campusflow:1.0
+    container_name: campusflow-container
+    ports:
+      - "8080:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://${DB_HOST}:3306/campusflow
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
