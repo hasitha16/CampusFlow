@@ -12,6 +12,13 @@
     db_host: 172.25.3.39
 
   tasks:
+    - name: Verify database credentials are available
+      assert:
+        that:
+          - lookup('env', 'DB_USERNAME') | length > 0
+          - lookup('env', 'DB_PASSWORD') | length > 0
+        fail_msg: "Database credentials are missing from Jenkins."
+
     - name: Build CampusFlow using Maven
       command: ./mvnw clean package -DskipTests
       args:
@@ -39,15 +46,12 @@
           - -p
           - "{{ app_port }}:{{ container_port }}"
           - -e
-          - DB_USERNAME
+          - "DB_USERNAME={{ lookup('env', 'DB_USERNAME') }}"
           - -e
-          - DB_PASSWORD
+          - "DB_PASSWORD={{ lookup('env', 'DB_PASSWORD') }}"
           - -e
-          - SPRING_DATASOURCE_URL=jdbc:mysql://{{ db_host }}:3306/campusflow
+          - "SPRING_DATASOURCE_URL=jdbc:mysql://{{ db_host }}:3306/campusflow"
           - "{{ docker_image }}"
-      environment:
-        DB_USERNAME: "{{ lookup('env', 'DB_USERNAME') }}"
-        DB_PASSWORD: "{{ lookup('env', 'DB_PASSWORD') }}"
       no_log: true
 
     - name: Display deployment result
