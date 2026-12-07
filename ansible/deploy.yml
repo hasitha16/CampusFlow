@@ -1,0 +1,55 @@
+
+---
+- name: Deploy CampusFlow using Ansible
+  hosts: local
+  become: false
+
+  vars:
+    app_name: campusflow-container
+    docker_image: campusflow:latest
+    app_port: 8080
+    container_port: 8081
+    db_host: 172.25.3.39
+
+  tasks:
+    - name: Build CampusFlow using Maven
+      command: ./mvnw clean package -DskipTests
+      args:
+        chdir: "{{ playbook_dir }}/.."
+
+    - name: Build CampusFlow Docker image
+      command: docker build -t {{ docker_image }} .
+      args:
+        chdir: "{{ playbook_dir }}/.."
+
+    - name: Remove existing CampusFlow container
+      command: docker rm -f {{ app_name }}
+      register: remove_container
+      failed_when: false
+      changed_when: remove_container.rc == 0
+
+    - name: Start CampusFlow container
+      command:
+        argv:
+          - docker
+          - run
+          - -d
+          - --name
+          - "{{ app_name }}"
+          - -p
+          - "{{ app_port }}:{{ container_port }}"
+          - -e
+          - DB_USERNAME
+          - -e
+          - DB_PASSWORD
+          - -e
+          - SPRING_DATASOURCE_URL=jdbc:mysql://{{ db_host }}:3306/campusflow
+          - "{{ docker_image }}"
+      environment:
+        DB_USERNAME: "{{ lookup('env', 'DB_USERNAME') }}"
+        DB_PASSWORD: "{{ lookup('env', 'DB_PASSWORD') }}"
+      no_log: true
+
+    - name: Display deployment result
+      debug:
+        msg: "CampusFlow deployed successfully at http://localhost:8080"

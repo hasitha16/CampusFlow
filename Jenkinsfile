@@ -21,15 +21,32 @@ pipeline {
                 sh 'docker build -t campusflow:latest .'
             }
         }
+
+        stage('Deploy using Ansible') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'campusflow-db',
+                        usernameVariable: 'DB_USERNAME',
+                        passwordVariable: 'DB_PASSWORD'
+                    )
+                ]) {
+                    sh '''
+                        ansible-playbook \
+                        -i ansible/inventory.ini \
+                        ansible/deploy.yml
+                    '''
+                }
+            }
+        }
     }
 
     post {
         success {
-            echo 'CampusFlow CI Pipeline completed successfully!'
+            echo 'CampusFlow CI/CD Pipeline completed successfully!'
         }
         failure {
-            echo 'CampusFlow CI Pipeline failed. Check the logs.'
+            echo 'CampusFlow CI/CD Pipeline failed. Check the logs.'
         }
     }
 }
-
